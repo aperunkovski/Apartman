@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStay | Luxury Apartments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">AURA<span>STAY</span></div>
+        
+        <nav class="nav-menu" id="navMenu">
+            <a href="#home" class="active" data-lang-hr="Početna" data-lang-en="Home">Početna</a>
+            <a href="#apartments" data-lang-hr="Apartmani" data-lang-en="Apartments">Apartmani</a>
+            <a href="#footer" data-lang-hr="Kontakt" data-lang-en="Contact">Kontakt</a>
+            
+ <div class="lang-switcher">
+    <button class="lang-btn active" onclick="switchLanguage('hr')">
+        <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/4.1.5/flags/1x1/hr.svg" alt="Hrvatski" class="flag-icon">
+        <span class="lang-text">HR</span>
+    </button>
+
+    <button class="lang-btn" onclick="switchLanguage('en')">
+        <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/4.1.5/flags/1x1/gb.svg" alt="English" class="flag-icon">
+        <span class="lang-text">EN</span>
+    </button>
+</div>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="img/4kk.jpg" alt="Luxury Interior" style="opacity: 0.8;">
+        </div>
+        <div class="hero-content">
+            <h1 data-lang-hr="Pronađite Vaš Savršen Luksuzni Bijeg" data-lang-en="Find Your Perfect Luxury Getaway">Pronađite Vaš Savršen Luksuzni Bijeg</h1>
+            <p data-lang-hr="Doživite neusporedivu udobnost i eleganciju u našim ekskluzivnim apartmanima smještenim na najljepšim lokacijama." data-lang-en="Experience unparalleled comfort and elegance in our exclusive apartments situated in the most beautiful locations.">Doživite neusporedivu udobnost i eleganciju u našim ekskluzivnim apartments smještenim na najljepšim lokacijama.</p>
+            <a href="#apartments" class="btn btn-primary" data-lang-hr="Istražite Apartmane" data-lang-en="Explore Apartments">Istražite Apartmane</a>
+        </div>
+    </section>
+
+    <section class="apartments" id="apartments">
+        <div class="section-title">
+            <h2 data-lang-hr="Naši Ekskluzivni Apartmani" data-lang-en="Our Exclusive Apartments">Naši Ekskluzivni Apartmani</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="apartments-grid">
+            <div class="card" onclick="openPopup(1)">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" alt="Villa Grand Aura">
+                </div>
+                <div class="card-info">
+                    <h3>Villa Grand Aura</h3>
+                    <div class="card-price">120€ <span>/ od noći</span></div>
+                    <button class="btn btn-secondary btn-block" data-lang-hr="Pregledaj" data-lang-en="View Details">Pregledaj</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPopup(2)">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=600" alt="Emerald Suite">
+                </div>
+                <div class="card-info">
+                    <h3>Emerald Suite</h3>
+                    <div class="card-price">85€ <span>/ od noći</span></div>
+                    <button class="btn btn-secondary btn-block" data-lang-hr="Pregledaj" data-lang-en="View Details">Pregledaj</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPopup(3)">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=600" alt="Royal Vista Residence">
+                </div>
+                <div class="card-info">
+                    <h3>Royal Vista Residence</h3>
+                    <div class="card-price">150€ <span>/ od noći</span></div>
+                    <button class="btn btn-secondary btn-block" data-lang-hr="Pregledaj" data-lang-en="View Details">Pregledaj</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPopup(4)">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=600" alt="Azure Coast Deluxe">
+                </div>
+                <div class="card-info">
+                    <h3>Azure Coast Deluxe</h3>
+                    <div class="card-price">110€ <span>/ od noći</span></div>
+                    <button class="btn btn-secondary btn-block" data-lang-hr="Pregledaj" data-lang-en="View Details">Pregledaj</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <button class="close-popup-btn" id="closePopupBtn">×</button>
+            
+            <div class="popup-grid">
+                <div class="popup-details">
+                    <h2 id="popupTitle">Naziv Apartmana</h2>
+                    <div class="popup-gallery">
+                        <img src="" class="main-img" id="mainPopupImg" alt="Main View">
+                        <div class="thumbs" id="popupThumbs">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="popup-booking">
+                    <div class="popup-price-tag">
+                        <span data-lang-hr="Cijena" data-lang-en="Price">Cijena</span>
+                        <h3 id="popupPrice">0€</h3>
+                    </div>
+
+                    <div class="amenities-section">
+                        <h4 data-lang-hr="Sadržaji" data-lang-en="Amenities">Sadržaji</h4>
+                        <div class="amenities-list" id="popupAmenities">
+                            </div>
+                    </div>
+
+                    <form class="booking-form" onsubmit="event.preventDefault(); alert('Zahtjev za rezervaciju je poslan!');">
+                        <div class="form-group">
+                            <label data-lang-hr="Datum dolaska" data-lang-en="Check-in Date">Datum dolaska</label>
+                            <input type="text" id="checkIn" class="datepicker" placeholder="Odaberite datum" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-hr="Datum odlaska" data-lang-en="Check-out Date">Datum odlaska</label>
+                            <input type="text" id="checkOut" class="datepicker" placeholder="Odaberite datum" required readonly>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" data-lang-hr="Rezerviraj Odmah" data-lang-en="Book Now">Rezerviraj Odmah</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="logo">AURA<span>STAY</span></div>
+                <p data-lang-hr="Luksuzni apartmani koji redefiniraju pojam vrhunskog odmora i komfora." data-lang-en="Luxury apartments that redefine the concept of premium vacation and comfort.">Luksuzni apartmani koji redefiniraju pojam vrhunskog odmora i komfora.</p>
+               <div class="contact-links">
+    <a href="tel:+3851234567">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>+385 1 234 567</span>
+    </a>
+
+    <a href="mailto:info@aurastay.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span>info@aurastay.com</span>
+    </a>
+
+    <a href="https://facebook.com/tvojot-profil" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+        <span data-lang-hr="Pratite nas na Facebooku" data-lang-en="Follow us on Facebook">Pratite nas na Facebooku</span>
+    </a>
+</div>
+            </div>
+            <div class="footer-map">
+                <h4 data-lang-hr="Naša Lokacija" data-lang-en="Our Location">Naša Lokacija</h4>
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.779493635706!2d15.977218315570417!3d45.81444497910677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765d6fe4a779183%3A0xbe03910c226487e4!2sTrg%20Bana%20Josipa%20Jela%C4%8Di%C4%87a%2C%2010000%2C%20Zagreb!5e0!3m2!1shr!2shr!4v1650000000000!5m2!1shr!2shr" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AuraStay. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="main.js"></script>
+</body>
+</html>

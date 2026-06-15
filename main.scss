@@ -1,0 +1,631 @@
+// --- КРАЛСКА СМАРАГД & КРЕМ ПАЛЕТА ---
+$brand-dark: #0f2c24;       // Длабока Смарагд Зелена
+$brand-accent: #22574a;     // Средна луксузна зелена нијанса
+$bg-light-1: #fbf9f4;       // Нежна крем боја (Слонова коска) за позадина
+$bg-light-2: #ffffff;       
+$bg-overlay: rgba(15, 44, 36, 0.55); 
+$text-dark: #192a25;        
+$text-muted: #536b65;       
+$white: #ffffff;
+$border-color: rgba(34, 87, 74, 0.15); 
+
+// Календарски чисти индикатори (Модернизирани нијанси)
+$green-clean: #126932;
+$green-bg: rgba(29, 122, 66, 0.08);
+$red-clean: #a61b1b;
+$red-bg: rgba(184, 35, 35, 0.08);
+
+$font-sans: 'Plus Jakarta Sans', sans-serif;
+$font-serif: 'Playfair Display', serif;
+$transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: $bg-light-1;
+    color: $text-dark;
+    font-family: $font-sans;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+// Компонента: Копчиња
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: $transition;
+    border-radius: 4px;
+
+    &-primary {
+        background-color: $brand-dark;
+        color: $white;
+        &:hover {
+            background-color: $brand-accent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 44, 36, 0.25);
+        }
+    }
+
+    &-secondary {
+        background-color: transparent;
+        color: $brand-dark;
+        border: 2px solid $brand-dark;
+        &:hover {
+            background-color: $brand-dark;
+            color: $white;
+        }
+    }
+
+    &-block {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.logo {
+    font-family: $font-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: $brand-dark;
+    span { color: $brand-accent; font-weight: 400; }
+}
+
+// Компонента: Навигација
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 8%;
+    background-color: rgba(251, 249, 244, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(15, 44, 36, 0.03);
+    border-bottom: 1px solid rgba(15, 44, 36, 0.05);
+
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        a {
+            color: $text-muted;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: $transition;
+            &:hover, &.active { color: $brand-dark; }
+        }
+    }
+
+  .lang-switcher {
+        display: flex;
+        gap: 1.2rem;
+        align-items: center;
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column; // Го поставува текстот под иконата
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            transition: $transition;
+            opacity: 0.5; // Неактивниот јазик е дискретно засенчен
+
+            .flag-icon {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                box-shadow: 0 2px 6px rgba(15, 44, 36, 0.15);
+                transition: $transition;
+            }
+
+            .lang-text {
+                font-family: $font-sans;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: $text-muted;
+                letter-spacing: 0.5px;
+                transition: $transition;
+            }
+
+            // Активна состојба и hover ефект
+            &.active, &:hover { 
+                opacity: 1; 
+
+                .flag-icon {
+                    transform: scale(1.1);
+                }
+
+                .lang-text {
+                    color: $brand-dark;
+                }
+            }
+
+            // Мал префинет прстен околу активното знаме во твој луксузен стил
+            &.active .flag-icon {
+                outline: 2px solid $brand-accent;
+                outline-offset: 2px;
+            }
+        }
+    }
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 2000;
+    padding: 5px;
+    span { display: block; width: 25px; height: 2px; background-color: $brand-dark; transition: $transition; }
+    
+    &.active {
+        span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+        span:nth-child(2) { opacity: 0; }
+        span:nth-child(3) { transform: rotate(-45deg) translate(6px, -7px); }
+    }
+}
+
+// Секција: Hero
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    .hero-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(251,249,244,0.95) 40%, rgba(251,249,244,0.3));
+        }
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+    .hero-content {
+        max-width: 650px;
+        h1 { font-family: $font-serif; font-size: 3.8rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: $brand-dark; }
+        p { font-size: 1.15rem; color: $text-dark; margin-bottom: 2.5rem; }
+    }
+}
+
+// Секција: Мрежа со картички
+.apartments {
+    padding: 7rem 8%;
+    background-color: $bg-light-1;
+    .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+        h2 { font-family: $font-serif; font-size: 2.6rem; color: $brand-dark; }
+        .line { width: 60px; height: 3px; background-color: $brand-accent; margin: 1rem auto 0; }
+    }
+    .apartments-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+
+.card {
+    background-color: $bg-light-2;
+    border: 1px solid rgba(15, 44, 36, 0.05);
+    overflow: hidden;
+    border-radius: 8px;
+    transition: $transition;
+    box-shadow: 0 10px 30px rgba(15, 44, 36, 0.02);
+    cursor: pointer;
+    &:hover {
+        transform: translateY(-8px);
+        border-color: rgba(34, 87, 74, 0.3);
+        box-shadow: 0 20px 40px rgba(15, 44, 36, 0.08);
+        .card-img img { transform: scale(1.06); }
+    }
+    .card-img { height: 250px; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; transition: $transition; } }
+    .card-info {
+        padding: 1.8rem;
+        h3 { font-family: $font-serif; font-size: 1.3rem; margin-bottom: 0.6rem; color: $brand-dark; }
+        .card-price {
+            font-family: $font-sans; 
+            font-size: 1.3rem; color: $brand-accent; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: -0.5px;
+            span { font-family: $font-sans; font-size: 0.85rem; color: $text-muted; font-weight: 400; letter-spacing: 0; }
+        }
+    }
+}
+
+// Модална Компонента: Popup
+.popup-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: $bg-overlay;
+    backdrop-filter: blur(8px);
+    z-index: 2500;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    &.active { opacity: 1; pointer-events: auto; }
+}
+
+.popup-content {
+    background-color: $bg-light-2;
+    width: 90%;
+    max-width: 1100px;
+    height: 80vh; 
+    overflow-y: auto; 
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid $border-color;
+    padding: 3rem 2.5rem 2.5rem 2.5rem; 
+    box-shadow: 0 30px 70px rgba(15, 44, 36, 0.15);
+
+    .close-popup-btn {
+        position: absolute;
+        top: 0.8rem; right: 1.2rem;
+        background: none; border: none;
+        color: $text-muted; font-size: 2.5rem; line-height: 1;
+        cursor: pointer; z-index: 10; transition: $transition;
+        &:hover { color: $brand-dark; transform: scale(1.1); }
+    }
+}
+
+.popup-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; height: 100%; }
+
+.popup-details {
+    display: flex; flex-direction: column; height: 100%; justify-content: flex-start;
+    h2 { font-family: $font-serif; font-size: 1.9rem; font-weight: 600; margin-bottom: 1rem; color: $brand-dark; }
+    .popup-gallery {
+        width: 100%;
+        .main-img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; }
+        .thumbs {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 0.5rem;
+            img {
+                height: 55px; width: 100%; object-fit: cover; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: $transition;
+                &.active, &:hover { opacity: 1; border: 2px solid $brand-accent; }
+            }
+        }
+    }
+}
+
+.popup-booking {
+    background-color: #f6fdfa; 
+    border-radius: 8px; padding: 1.5rem;
+    display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+    border: 1px solid rgba(15, 44, 36, 0.04);
+
+    .popup-price-tag {
+        display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 1px solid rgba(15, 44, 36, 0.08); padding-bottom: 0.5rem;
+        span { color: $text-muted; font-size: 0.9rem; }
+        h3 { font-size: 1.9rem; color: $brand-dark; font-family: $font-sans; font-weight: 700; letter-spacing: -0.5px; }
+    }
+
+    .amenities-section {
+        margin: 0.5rem 0;
+        h4 { font-family: $font-serif; color: $brand-dark; font-size: 1rem; margin-bottom: 0.6rem; }
+        
+        .amenities-list {
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 0.8rem 1.2rem;
+            
+            .amenity {
+                display: flex; 
+                align-items: center; 
+                gap: 0.6rem; 
+                color: $text-dark; 
+                font-size: 0.9rem; 
+                font-weight: 500;
+                
+                svg.amenity-icon { 
+                    width: 20px;
+                    height: 20px;
+                    color: $brand-accent; 
+                    stroke-width: 1.5px;
+                    flex-shrink: 0;
+                    transition: transform 0.3s ease;
+                }
+
+                &:hover svg.amenity-icon {
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+
+    .booking-form {
+        .form-group {
+            margin-bottom: 0.6rem;
+            label { display: block; font-size: 0.8rem; font-weight: 500; color: $text-muted; margin-bottom: 0.2rem; }
+            input {
+                width: 100%; background-color: $white; border: 1px solid rgba(15, 44, 36, 0.12);
+                border-radius: 4px; padding: 0.6rem; color: $text-dark; font-family: $font-sans; font-weight: 600; outline: none; cursor: pointer;
+                &:focus { border-color: $brand-dark; }
+            }
+        }
+        .btn { padding: 0.7rem 1.5rem; font-size: 0.85rem; margin-top: 0.2rem; }
+    }
+}
+
+// --- ЦЕЛОСЕН РЕДЕЗАЈН НА КАЛЕНДАРОТ (FLATPICKR ЛУКСУЗЕН ИЗГЛЕД) ---
+.flatpickr-calendar {
+    background: $white !important;
+    border: none !important;
+    box-shadow: 0 20px 50px rgba(15, 44, 36, 0.12) !important;
+    font-family: $font-sans !important; 
+    border-radius: 12px !important;
+    padding: 8px;
+    width: 315px !important;
+    
+    &::before, &::after { display: none !important; } 
+    
+    .flatpickr-months {
+        background: transparent !important;
+        margin-bottom: 8px;
+        
+        .flatpickr-month { 
+            color: $brand-dark !important; 
+            font-family: $font-serif !important; 
+            font-weight: 700;
+            height: 35px !important;
+        }
+        
+        .flatpickr-current-month {
+            padding-top: 0 !important;
+            font-size: 1.1rem !important;
+            color: $brand-dark !important;
+            font-weight: 600;
+            .cur-month { font-weight: 700; color: $brand-dark !important; }
+        }
+        
+        .flatpickr-prev-month, .flatpickr-next-month { 
+            color: $brand-dark !important; 
+            fill: $brand-dark !important;
+            padding: 10px !important;
+            &:hover svg { fill: $brand-accent !important; }
+        }
+    }
+    
+    .flatpickr-weekdays {
+        background: transparent !important;
+        padding: 0 4px;
+    }
+    
+    span.flatpickr-weekday { 
+        color: $text-muted !important; 
+        font-weight: 700 !important; 
+        font-size: 0.8rem !important;
+    }
+    
+    .flatpickr-days {
+        padding: 4px 0;
+        border: none !important;
+    }
+}
+
+.flatpickr-day {
+    border-radius: 6px !important; 
+    margin: 2px !important;
+    height: 36px !important;
+    line-height: 34px !important;
+    max-width: 36px !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+    border: 1px solid transparent !important;
+    
+    &.cal-free {
+        background-color: $green-bg !important; 
+        color: $green-clean !important;
+        &:hover { 
+            background-color: rgba(29, 122, 66, 0.15) !important;
+            border-color: rgba(29, 122, 66, 0.3) !important;
+        }
+    }
+    
+    &.cal-booked {
+        background-color: $red-bg !important; 
+        color: $red-clean !important;
+        text-decoration: line-through; 
+        pointer-events: none;
+        opacity: 0.7;
+    }
+    
+    &.selected, &.selected:hover { 
+        background-color: $brand-dark !important; 
+        color: $white !important;
+        border-color: $brand-dark !important;
+        box-shadow: 0 4px 10px rgba(15, 44, 36, 0.3);
+    }
+    
+    &.today {
+        border-color: $brand-accent !important;
+        &.selected { color: $white !important; }
+    }
+}
+
+// Секција: Футер
+.footer {
+    background-color: #081a15; color: #cbdcd8; padding: 5rem 8% 2rem;
+    .footer-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-bottom: 3rem; }
+    .footer-info {
+        .logo { color: $white; span { color: #52b788; } }
+        p { color: #8fa39e; margin: 1rem 0 2rem; max-width: 320px; }
+      .contact-links {
+            display: flex; 
+            flex-direction: column; 
+            gap: 1.2rem;
+
+            a {
+                color: #cbdcd8; 
+                text-decoration: none; 
+                display: flex; 
+                align-items: center; 
+                gap: 0.8rem;
+                font-size: 0.95rem;
+                transition: $transition;
+
+                // Стилизирање на самите SVG икони
+                svg.contact-icon { 
+                    width: 30px;
+                    height: 30px;
+                    color: #52b788; // Твојата светла егзотична зелена за футер
+                    flex-shrink: 0;
+                    transition: $transition;
+                }
+
+                &:hover { 
+                    color: #52b788; 
+                    
+                    svg.contact-icon {
+                        transform: translateY(-2px); // Нежен лифт на иконата при поглед
+                        color: $white; // Иконата побелува на ховер за подобар контраст
+                    }
+                }
+            }
+        }
+    }
+    .footer-map {
+        h4 { font-family: $font-serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: $white; }
+        .map-wrapper { border: 2px solid rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; }
+    }
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem; p { font-size: 0.85rem; color: #617a74; } }
+}
+
+// ==========================================================================
+// МЕДИЈА РЕСПОНЗИВНОСТ (ФУЛ ПОПРАВКА ЗА МОБИЛНИ И ТАБЛЕТИ)
+// ==========================================================================
+
+// ==========================================================================
+@media (max-width: 1200px) {
+    .apartments .apartments-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    // Спречува хоризонтален скрол на целата страница
+    html, body {
+        overflow-x: hidden !important;
+        position: relative;
+        width: 100%;
+    }
+
+    // БУРГЕР: Поставен на фиксна позиција кога е активен
+    .burger { 
+        display: flex; 
+        position: relative;
+        z-index: 2500 !important; 
+        
+        &.active {
+            position: fixed; 
+            right: 6%;       
+            z-index: 3500 !important; 
+        }
+    }
+    
+    .header {
+        padding: 1rem 6%;
+        z-index: 2000 !important; 
+        width: 100%;
+
+        .nav-menu {
+            position: fixed; 
+            top: 0; 
+            right: -100%; 
+            width: 280px; 
+            height: 100vh;
+            background-color: $bg-light-2;
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 2.5rem;
+            z-index: 3000 !important; 
+            transition: $transition;
+            box-shadow: -10px 0 30px rgba(15, 44, 36, 0.15);
+            
+            box-sizing: border-box;
+            padding: 2rem;
+            overflow-y: auto; 
+            overflow-x: hidden !important; 
+
+            &.active { 
+                right: 0 !important; 
+            }
+            
+            .lang-switcher { margin-top: 1rem; }
+        }
+    }
+    
+    .hero .hero-content h1 { font-size: 2.6rem; }
+    .apartments .apartments-grid { grid-template-columns: 1fr; }
+    
+    // Модален попуп: Оверлеј слој со помалку падинг за да се искористи просторот
+    .popup-overlay { 
+        overflow-y: auto; 
+        align-items: center; // Центрирање на попупот на средина на екранот
+        padding: 1rem 0.5rem; 
+        z-index: 4000 !important; 
+    }
+    
+    // НОВ РЕДИЗАЈН НА ПОПУП СОДРЖИНАТА (ПОШИРОКА И ОПТИМИЗИРАНА)
+    .popup-content {
+        width: 95%; // Овозможува максимална ширина на мобилен
+        max-width: 550px; // Спречува да стане преголем на пошироки таблети
+        height: auto; // Се прилагодува според содржината за да НЕМА внатрешен скрол
+        overflow: visible; // Се чисти внатрешниот скрол комплетно
+        padding: 2.5rem 1.2rem 1.5rem 1.2rem; // Оптимизиран падинг за да дише содржината
+        margin: 1rem auto; 
+        
+        .close-popup-btn {
+            top: 0.5rem;
+            right: 0.8rem;
+            font-size: 2.2rem;
+        }
+        
+        .popup-grid { 
+            grid-template-columns: 1fr; 
+            gap: 1.5rem; // Намален гап помеѓу галеријата и формата за да заштеди вертикален простор
+            height: auto; 
+        }
+        
+        .popup-details {
+            height: auto;
+            h2 { font-size: 1.6rem; margin-bottom: 0.8rem; }
+            .popup-gallery {
+                .main-img { height: 200px; } // Блага корекција на висината за подобар сооднос
+                .thumbs img { height: 45px; }
+            }
+        }
+
+        .popup-booking { 
+            height: auto; 
+            gap: 1.2rem; 
+            padding: 1.2rem; 
+            
+            .popup-price-tag h3 { font-size: 1.6rem; }
+            .amenities-section .amenities-list { gap: 0.5rem; }
+        }
+    }
+    
+    .footer-container { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+}
